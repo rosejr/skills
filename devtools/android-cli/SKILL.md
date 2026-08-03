@@ -80,140 +80,220 @@ Update the Android CLI using the `android update` command.
 
 # `android help` output
 
-Usage: android [-hV] [--sdk=PARAM] [COMMAND]
-  -h, --help        Show this help message and exit.
-      --sdk=PARAM   Path to the Android SDK
-  -V, --version     Print version information and exit.
+Usage: android [-Vhv] [--sdk=PARAM] [COMMAND]
+  -h, --help       Show this help message and exit.
+      --sdk=PARAM  Path to the Android SDK
+  -v, --verbose    Enable verbose output for troubleshooting
+  -V, --version    Print version information and exit.
 Commands:
-  create    Create a new Android project
+  create    Create a new Android project from available templates. Allows
+            specifying project name, output directory, minSdk, and dry-run
+            execution.
   describe  Analyzes an Android project to generate descriptive metadata.
-  docs      Android documentation commands
-  emulator  Emulator commands
+            This command identifies and outputs the paths to JSON files that
+            detail the project's structure, including build targets and their
+            corresponding output artifact locations (e.g., APKs). This
+            information enables other tools and commands to locate build
+            artifacts efficiently.
+  docs      Android documentation commands for searching and fetching developer
+            documentation from the official knowledge base.
+  emulator  Manage Android Virtual Devices (AVDs). Includes commands to start,
+            stop, list, and view details about emulators.
   help      Shows the help of all commands
-  info      Print environment information (SDK Location, etc.)
-  init      Initializes the environment (eg. skills) for Android CLI.
+  info      Print environment information including SDK location, connected
+            devices, and configuration variables. Use specific fields to narrow
+            the output.
+  init      Initializes the environment for the Android CLI. Sets up required
+            configurations, directories, and default skills.
+  install   Install an Android Application (one or more APKs) to a connected
+            device or emulator without activating any components using
+            incremental optimizations for faster deployment than adb.
   layout    Returns the layout tree of an application
-  run       Deploy an Android Application
+  run       Build, deploy, and launch an Android application on a connected
+            device or emulator.
   screen    Commands to view the device
-  sdk       Download and list SDK packages
-  skills    Manage skills
+  sdk       Manage the Android SDK installation. Includes commands to install,
+            update, remove, and list available and installed SDK packages.
+  skills    Manage Android CLI skills. Includes commands to install, remove,
+            list, and search for skills by keyword.
   studio    Android Studio commands
-  update    Update the Android CLI
+  update    Update the Android CLI to the latest version.
 
 create
-          Usage: android create [-h] [--verbose] [--list] [--minSdk=api]
-                                --name=applicationName [-o=dest-path] [template-name]
-          Create a new Android project
-                [template-name]      The template name
-            -h, --help               Show this help message and exit.
-                --minSdk=api         The 'minSdk' supported by the application (default
-                                       is defined in the template)
-                --name=applicationName
-                                     The name of the application (e.g. 'My Application')
-            -o, --output=dest-path   The destination project directory path (default is
-                                       '.')
-                --verbose            Enables verbose output
-                --list               List all available templates
+          Usage: android create [-Vh] [--list] [--minSdk=PARAM] [--name=PARAM] [--output=PARAM]
+                                [--verbose] [<template-name>]
+          Create a new Android project from available templates. Allows
+          specifying project name, output directory, minSdk, and dry-run
+          execution.
+            -h, --help          Show this help message and exit.
+                --list          List all available templates
+                --minSdk=PARAM  The 'minSdk' supported by the application
+                                (default is defined in the template)
+                --name=PARAM    The name of the application (e.g. 'My
+                                Application')
+            -o, --output=PARAM  The destination project directory path (default
+                                is '.')
+                --verbose       Enables verbose output
+            -V, --version       Print version information and exit.
+          Positional Parameters:
+            <template-name>  The template name
 
 describe
-          Usage: android describe [-hV] [--project_dir=PARAM]
+          Usage: android describe [-Vh] [--project_dir=PARAM]
           Analyzes an Android project to generate descriptive metadata.
-          This command identifies and outputs the paths to JSON files that detail the
-          project's structure, including build targets and their corresponding output
-          artifact locations (e.g., APKs). This information enables other tools and
-          commands to locate build artifacts efficiently.
-            -h, --help                Show this help message and exit.
-                --project_dir=PARAM   The project directory to describe
-            -V, --version             Print version information and exit.
+          This command identifies and outputs the paths to JSON files that
+          detail the project's structure, including build targets and their
+          corresponding output artifact locations (e.g., APKs). This information
+          enables other tools and commands to locate build artifacts
+          efficiently.
+            -h, --help               Show this help message and exit.
+                --project_dir=PARAM  The project directory to describe
+            -V, --version            Print version information and exit.
 
 docs
-          Usage: android docs [-h] [COMMAND]
-          Android documentation commands
-            -h, --help   Show this help message and exit.
+          Usage: android docs [-Vh] [COMMAND]
+          Android documentation commands for searching and fetching developer
+          documentation from the official knowledge base.
+            -h, --help     Show this help message and exit.
+            -V, --version  Print version information and exit.
           Commands:
-            search  Search Android documentation
-            fetch   Fetch Android documentation
+            search  Search Android documentation. Enclose keywords in quotes.
+            fetch   Fetch an Android documentation article from a URL (kb://...)
 
 emulator
-          Usage: android emulator [-h] [COMMAND]
-          Emulator commands
-            -h, --help   Show this help message and exit.
+          Usage: android emulator [-Vh] [COMMAND]
+          Manage Android Virtual Devices (AVDs). Includes commands to start,
+          stop, list, and view details about emulators.
+            -h, --help     Show this help message and exit.
+            -V, --version  Print version information and exit.
           Commands:
             create  Creates a virtual device
-            start   Launches the specified virtual device. This command will return when
-                      the emulator is fully started and ready to use.
+            start   Launches the specified virtual device. This command will
+                    return when the emulator is fully started and ready to use.
             stop    Stops the specified virtual device
             list    Lists available virtual devices
             remove  Delete a virtual device
 
 help
-          Usage: android help [COMMAND]
+          Usage: android help [-Vh] [COMMAND]
           Shows the help of all commands
-                [COMMAND]   The command to show help for
+            -h, --help     Show this help message and exit.
+            -V, --version  Print version information and exit.
+          Positional Parameters:
+            COMMAND  The command to show help for
 
 info
-          Usage: android info <field>
-          Print environment information (SDK Location, etc.)
-                <field>   The specific field to print the value of. If omitted print all.
+          Usage: android info [-Vh] [<field>]
+          Print environment information including SDK location, connected
+          devices, and configuration variables. Use specific fields to narrow
+          the output.
+            -h, --help     Show this help message and exit.
+            -V, --version  Print version information and exit.
+          Positional Parameters:
+            <field>  The specific field to print the value of. If omitted print
+                     all.
 
 init
-          Usage: android init
-          Initializes the environment (eg. skills) for Android CLI.
+          Usage: android init [-Vh]
+          Initializes the environment for the Android CLI. Sets up required
+          configurations, directories, and default skills.
+            -h, --help     Show this help message and exit.
+            -V, --version  Print version information and exit.
+
+install
+          Usage: android install [-Vhv] [--apks=PARAM] [--device=PARAM] [--install-options=PARAM]
+                                 [--use-delta-install]
+          Install an Android Application (one or more APKs) to a connected
+          device or emulator without activating any components using incremental
+          optimizations for faster deployment than adb.
+                --apks=PARAM             The paths to the APKs, comma separated
+                --device=PARAM           The device serial number
+            -h, --help                   Show this help message and exit.
+                --install-options=PARAM  Additional options/flags to pass to
+                                         package manager install (e.g. -g,-d)
+                --use-delta-install      Use fast delta install
+            -v, --verbose                Enable verbose logging
+            -V, --version                Print version information and exit.
 
 layout
-          Usage: android layout [-dhp] [--device=PARAM] [-o=PARAM]
+          Usage: android layout [-Vdhp] [--device=PARAM] [--output=PARAM]
           Returns the layout tree of an application
-            -d, --diff           Returns a flat list of the layout elements that have
-                                   changed since the last invocation of ui-dump
-                --device=PARAM   The device serial number
-            -h, --help           Show this help message and exit.
-            -o, --output=PARAM   Writes the layout tree to the specified file or
-                                   directory. If omitted, prints the tree to standard
-                                   output
-            -p, --pretty         Pretty-prints the returned JSON
+                --device=PARAM  The device serial number
+            -d, --diff          Returns a flat list of the layout elements that
+                                have changed since the last invocation of
+                                ui-dump
+            -h, --help          Show this help message and exit.
+            -o, --output=PARAM  Writes the layout tree to the specified file or
+                                directory. If omitted, prints the tree to
+                                standard output
+            -p, --pretty        Pretty-prints the returned JSON
+            -V, --version       Print version information and exit.
 
 run
-          Usage: android run [-h] [--debug] [--activity=PARAM] [--device=PARAM]
-                             [--type=PARAM] [--apks=PARAM[,PARAM...]]...
-          Deploy an Android Application
-                --activity=PARAM   The activity name
-                --apks=PARAM[,PARAM...]
-                                   The paths to the APKs
-                --debug            Run in debug mode
-                --device=PARAM     The device serial number
-            -h, --help             Show this help message and exit.
-                --type=PARAM       The component type (ACTIVITY, SERVICE, etc.)
+          Usage: android run [-Vhv] [--activity=PARAM] [--apks=PARAM] [--debug]
+                             [--device=PARAM] [--install-options=PARAM] [--type=PARAM]
+                             [--use-delta-install]
+          Build, deploy, and launch an Android application on a connected device
+          or emulator.
+                --activity=PARAM         The activity name
+                --apks=PARAM             The paths to the APKs, comma separated
+                --debug                  Run in debug mode
+                --device=PARAM           The device serial number
+            -h, --help                   Show this help message and exit.
+                --install-options=PARAM  Additional options/flags to pass to
+                                         package manager install (e.g. -g,-d)
+                --type=PARAM             The component type (ACTIVITY, SERVICE,
+                                         etc.)
+                --use-delta-install      Use delta install
+            -v, --verbose                Enable verbose logging
+            -V, --version                Print version information and exit.
 
 screen
-          Usage: android screen [-h] [COMMAND]
+          Usage: android screen [-Vh] [COMMAND]
           Commands to view the device
-            -h, --help   Show this help message and exit.
+            -h, --help     Show this help message and exit.
+            -V, --version  Print version information and exit.
           Commands:
             capture  Outputs the device screen to a PNG
             resolve  Target UI elements visually
+                     Substitutes bounding box coordinates from a annotated
+                     screenshot into a string. Replaces all instances of '#N'
+                     with the center coordinates of the bounding box labeled 'N'
 
 sdk
-          Usage: android sdk [COMMAND]
-          Download and list SDK packages
+          Usage: android sdk [-Vh] [--platform=PARAM] [COMMAND]
+          Manage the Android SDK installation. Includes commands to install,
+          update, remove, and list available and installed SDK packages.
+            -h, --help            Show this help message and exit.
+                --platform=PARAM  Override the default target platform
+            -V, --version         Print version information and exit.
           Commands:
-            install  Install SDK packages
-            update   Update one or all packages to the latest version
-            remove   Remove a package from the SDK
-            list     List installed and available SDK packages
+            install         Install SDK packages
+            update          Update one or all packages to the latest version
+            remove          Remove packages from the SDK
+            status          Check the SDK status
+            list            List installed and available SDK packages
+            write-licenses  Generate license files for head packages
 
 skills
-          Usage: android skills [COMMAND]
-          Manage skills
+          Usage: android skills [-Vh] [COMMAND]
+          Manage Android CLI skills. Includes commands to install, remove, list,
+          and search for skills by keyword.
+            -h, --help     Show this help message and exit.
+            -V, --version  Print version information and exit.
           Commands:
-            add     Install a skill
-            remove  Remove a skill
-            list    List available skills
-            find    Find skills by keyword
+            add     [id]      Install a specific skill by its ID to your
+                    environment
+            remove  [id]      Remove an installed skill by its ID
+            list              List installed and available skills
+            find    [keyword] Search for available skills in the repository
+                    matching a keyword
 
 studio
-          Usage: android studio [-h] [COMMAND]
+          Usage: android studio [-Vh] [COMMAND]
           Android Studio commands
-            -h, --help   Show this help message and exit.
+            -h, --help     Show this help message and exit.
+            -V, --version  Print version information and exit.
           Commands:
             find-declaration        Find declaration of a symbol
             find-usages             Find usages of a symbol
@@ -221,11 +301,14 @@ studio
             check                   Check the status of running Studio instances
             analyze-file            Analyze a file in Android Studio
             render-compose-preview  Render a Compose preview in Android Studio
-            version-lookup          Looks up the latest available versions on the
-                                      internet of maven artifacts, Android versions, and
-                                      more.
+            version-lookup          Looks up the latest available versions on
+                                    the internet of maven artifacts, Android
+                                    versions, and more.
 
 update
-          Usage: android update [--url=PARAM]
-          Update the Android CLI
-                --url=PARAM   The URL to download the update from
+          Usage: android update [-Vh] [--url=PARAM]
+          Update the Android CLI to the latest version.
+            -h, --help       Show this help message and exit.
+                --url=PARAM  The URL to download the update from
+            -V, --version    Print version information and exit.
+
